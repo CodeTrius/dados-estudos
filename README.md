@@ -1,3 +1,9 @@
+# dashboard-vendas-streamlit
+
+Painel de vendas em Python com Streamlit e uma base CSV para explorar os dados localmente.
+
+Para abrir localmente, instale as dependências com `python -m pip install -r requirements.txt` e execute `python -m streamlit run dashboard.py` na raiz, ao lado de [dados_vendas.csv](dados_vendas.csv).
+
 Acessar o meu deployed: 
 
 https://dashboard-vendas-app-zqeqj4glzbbu39nf5bmgdt.streamlit.app/
