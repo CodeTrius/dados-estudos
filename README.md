@@ -1,4 +1,4 @@
-# AnaliseDeDados
+# dados-estudos
 
 Estudos de consumo de energia, vendas e e-commerce com Python, Excel e Power BI.
 
