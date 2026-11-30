@@ -1,4 +1,4 @@
-# dashboard-vendas-streamlit
+# dados-dashboard-vendas
 
 Painel de vendas em Python com Streamlit e uma base CSV para explorar os dados localmente.
 
