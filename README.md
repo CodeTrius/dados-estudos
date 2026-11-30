@@ -9,3 +9,5 @@ Estudos de consumo de energia, vendas e e-commerce com Python, Excel e Power BI.
 | Consumo de energia | [Análise em Python](Python/AnaliseEnergia/README.md) |
 | Energia no campus | [Aplicação e dados](Python/AnaliseEnergiadoCampus/) |
 | Comunicação dos resultados | [Storytelling](Storytelling/) |
+
+- [Análise de energia no campus](Python/AnaliseEnergiadoCampus/versao-local/)
