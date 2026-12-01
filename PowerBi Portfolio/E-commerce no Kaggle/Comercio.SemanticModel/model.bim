@@ -1,0 +1,84 @@
+{
+  "name": "Comercio",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "pt-BR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Comércio",
+        "columns": [
+          {
+            "name": "mes",
+            "dataType": "string",
+            "sourceColumn": "mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "uf",
+            "dataType": "string",
+            "sourceColumn": "uf",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pedidos",
+            "dataType": "int64",
+            "sourceColumn": "pedidos",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unidades",
+            "dataType": "int64",
+            "sourceColumn": "unidades",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mercadorias",
+            "dataType": "double",
+            "sourceColumn": "mercadorias",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Pedidos",
+            "expression": "SUM('Comércio'[pedidos])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unidades vendidas",
+            "expression": "SUM('Comércio'[unidades])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Valor dos itens",
+            "expression": "SUM('Comércio'[mercadorias])",
+            "formatString": "\"R$\" #,0.00"
+          },
+          {
+            "name": "Ticket médio",
+            "expression": "DIVIDE([Valor dos itens],[Pedidos])",
+            "formatString": "\"R$\" #,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Comércio",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Fonte = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/CodeTrius/dados-estudos/main/estudos/ecommerce.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(Cabecalho, {{\"mes\", type text}, {\"uf\", type text}, {\"pedidos\", Int64.Type}, {\"unidades\", Int64.Type}, {\"mercadorias\", type number}}, \"en-US\")",
+                "in",
+                "    Tipos"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
