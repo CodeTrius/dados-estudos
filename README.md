@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | [Consumo de energia](https://codetrius.github.io/dados-estudos/#energia) | Quanto cada região e classe consumiu em 2024? | [Notebook em Python](Python/AnaliseEnergia/sample.ipynb) |
 | [Vendas em Excel](https://codetrius.github.io/dados-estudos/#vendas) | Como as vendas da planilha se distribuem entre regiões e meses? | [Baixar planilha com fórmulas e gráfico](https://raw.githubusercontent.com/CodeTrius/dados-estudos/main/Excel/DashBoardVendasInterativo/Resumo_Vendas.xlsx) |
+| [Vendas em Streamlit](Python/VendasStreamlit/) | Como o valor vendido varia por região, categoria e mês nos 9.800 registros do CSV? | [Aplicativo em Python](Python/VendasStreamlit/dashboard.py) |
 | [E-commerce da Olist](https://codetrius.github.io/dados-estudos/#ecommerce) | Qual o valor das mercadorias e o ticket médio dos pedidos entregues por UF? | [Baixar projeto Power BI completo (.zip)](https://codetrius.github.io/dados-estudos/arquivos/Comercio.zip) |
 
 ## Resultados e cobertura

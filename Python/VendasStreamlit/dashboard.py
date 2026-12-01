@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -17,8 +19,7 @@ st.markdown("---")
 arquivo = st.file_uploader("📂 Envie um arquivo CSV de vendas", type=["csv"])
 
 if arquivo is None:
-    st.info("👆 Faça o upload de um arquivo CSV para iniciar a análise.")
-    st.stop()
+    arquivo = Path(__file__).with_name("dados_vendas.csv")
 
 # --- FUNÇÃO PARA CARREGAR OS DADOS ---
 @st.cache_data
