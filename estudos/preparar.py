@@ -1,29 +1,30 @@
 """Recalcula os indicadores públicos, o resumo Excel e os dados do modelo Power BI."""
+from contextlib import closing
 import argparse
-import csv
 import json
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZipFile, ZIP_DEFLATED
 import pandas as pd
 import openpyxl
 import xlsxwriter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
-MONTHS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"]
+
 
 
 def energy():
-    book = openpyxl.load_workbook(ROOT/"Python/AnaliseEnergia/consumo.xlsx", read_only=True, data_only=True)
+    path = ROOT / "Python/AnaliseEnergia/consumo.xlsx"
     result = {}
-    for sheet in ["TOTAL","RESIDENCIAL","INDUSTRIAL","COMERCIAL","OUTROS"]:
-        rows = list(book[sheet].values)
-        start = next(i for i, row in enumerate(rows) if str(row[1]).strip("*") == "2024")
-        assert rows[start+2][0].startswith("TOTAL ") and rows[start+3][0] == "REGIÃO GEOGRÁFICA"
-        places = [rows[start+2], *rows[start+4:start+9]]
-        for row in places:
-            name = "Brasil" if row[0].startswith("TOTAL ") else row[0]
-            result.setdefault(name,{})[sheet] = [float(x) for x in row[1:13]]
+    with closing(openpyxl.load_workbook(path, read_only=True, data_only=True)) as book:
+        for sheet in ["TOTAL","RESIDENCIAL","INDUSTRIAL","COMERCIAL","OUTROS"]:
+            rows = list(book[sheet].values)
+            start = next(i for i, row in enumerate(rows) if str(row[1]).strip("*") == "2024")
+            assert rows[start+2][0].startswith("TOTAL ") and rows[start+3][0] == "REGIÃO GEOGRÁFICA"
+            places = [rows[start+2], *rows[start+4:start+9]]
+            for row in places:
+                name = "Brasil" if row[0].startswith("TOTAL ") else row[0]
+                result.setdefault(name,{})[sheet] = [float(x) for x in row[1:13]]
     for region, series in result.items():
         for i,v in enumerate(series["TOTAL"]):
             assert abs(v - sum(series[s][i] for s in series if s != "TOTAL")) < max(1,v*0.0001)
@@ -89,10 +90,23 @@ def commerce(path):
     return regions
 
 
+def package_power_bi():
+    project = ROOT / "PowerBi Portfolio/E-commerce no Kaggle"
+    target = OUT / "arquivos/Comercio.zip"
+    target.parent.mkdir(exist_ok=True)
+    files = [project / "Comercio.pbip"]
+    for folder in ["Comercio.Report", "Comercio.SemanticModel"]:
+        files.extend(p for p in sorted((project / folder).rglob("*"))
+                     if p.is_file() and ".pbi" not in p.parts and not p.name.startswith("."))
+    with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
+        for file in files:
+            archive.write(file, file.relative_to(project))
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("olist_zip")
     args=parser.parse_args()
     data={"energia":energy(),"vendas":sales(),"ecommerce":commerce(args.olist_zip)}
     (OUT/"dados.json").write_text(json.dumps(data,ensure_ascii=False,allow_nan=False),encoding="utf8")
-
+    package_power_bi()

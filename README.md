@@ -1,16 +1,22 @@
-# dados-estudos
+# Estudos de dados
 
-Estudos de consumo de energia, vendas e e-commerce com Python, Excel e Power BI.
+| Estudo | Pergunta | Arquivo para explorar |
+| --- | --- | --- |
+| [Consumo de energia](https://codetrius.github.io/dados-estudos/#energia) | Quanto cada região e classe consumiu em 2024? | [Notebook em Python](Python/AnaliseEnergia/sample.ipynb) |
+| [Vendas em Excel](https://codetrius.github.io/dados-estudos/#vendas) | Como as vendas da planilha se distribuem entre regiões e meses? | [Baixar planilha com fórmulas e gráfico](https://raw.githubusercontent.com/CodeTrius/dados-estudos/main/Excel/DashBoardVendasInterativo/Resumo_Vendas.xlsx) |
+| [E-commerce da Olist](https://codetrius.github.io/dados-estudos/#ecommerce) | Qual o valor das mercadorias e o ticket médio dos pedidos entregues por UF? | [Baixar projeto Power BI completo (.zip)](https://codetrius.github.io/dados-estudos/arquivos/Comercio.zip) |
 
-[Abrir os três estudos no navegador](https://codetrius.github.io/dados-estudos/)
+## Resultados e cobertura
 
-- **Energia.** O consumo brasileiro na rede em 2024 somou 561,59 TWh. A análise em Python usa as abas da EPE por classe e região, com 12 meses completos.
-- **Vendas.** A planilha de estudo reúne 200 registros, 2.043 unidades e R$ 5.418.190,00 em vendas. O [resumo em Excel](Excel/DashBoardVendasInterativo/Resumo_Vendas.xlsx) contém fórmulas por região, os registros e um gráfico.
-- **E-commerce.** A base da Olist tem 96.478 pedidos entregues com itens, somando R$ 13.221.498,11 em mercadorias. O [projeto para Power BI Desktop](PowerBi%20Portfolio/E-commerce%20no%20Kaggle/Comercio.pbip) traz um gráfico mensal e uma tabela por UF. Baixe o repositório completo, extraia e abra o arquivo Comercio.pbip mantendo as pastas vizinhas. Selecione Atualizar e, se solicitado, use acesso anônimo à URL pública do CSV.
+**Energia.** O consumo brasileiro na rede somou 561,59 TWh em 2024. O painel cobre os 12 meses nas cinco regiões geográficas. A planilha da EPE registra MWh; o gráfico mensal mostra GWh. [Fonte e cálculo](Python/AnaliseEnergia/README.md)
 
-## Reproduzir os resultados
+**Vendas.** A planilha registra 200 vendas, 2.043 unidades e R$ 5.418.190,00 entre 1º de janeiro e 19 de julho de 2025. Julho tem apenas 19 dias de registros. As abas do arquivo de resumo permitem conferir o valor de cada registro e a soma por região. [Planilha de origem](Excel/DashBoardVendasInterativo/Dashboard_Vendas_Interativo.xlsx)
 
-Use Python 3.12 e o ZIP do [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). As planilhas de energia e vendas já estão no repositório.
+**E-commerce.** Dos pedidos da Olist, 96.478 foram entregues e têm itens registrados. Somam R$ 13.221.498,11 em mercadorias, com ticket médio de R$ 137,04, sem frete. A série usa o mês da compra e a UF do cliente. Para abrir o modelo, extraia o ZIP, abra Comercio.pbip no Power BI Desktop e selecione Atualizar. [Medidas, tabelas e fonte](PowerBi%20Portfolio/E-commerce%20no%20Kaggle/readme1.md)
+
+## Reproduzir
+
+Use Python 3.12 e o ZIP do [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). As duas planilhas de origem estão no repositório. Execute na pasta principal:
 
 ~~~sh
 python -m pip install -r estudos/requirements.txt
@@ -18,16 +24,10 @@ python estudos/preparar.py brazilian-ecommerce.zip
 python -m http.server 8000 --directory docs
 ~~~
 
-O script gera o resumo Excel, as séries do painel e o CSV usado pelo Power BI. O modelo soma os pedidos por mês da compra e UF do cliente. O ticket médio divide a soma dos preços dos itens pela contagem de pedidos entregues com itens; cada pedido entra uma vez. Frete fica fora. Os agregados da Olist seguem a licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Abra http://localhost:8000. O script recria o resumo Excel, os dados dos painéis, o CSV consumido pelo Power BI e o ZIP do projeto. Os agregados da Olist seguem a licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-## Materiais do repositório
+## Outros estudos
 
-| Estudo | Onde começar |
-|---|---|
-| Vendas em Excel | [Planilha do dashboard](Excel/DashBoardVendasInterativo/Dashboard_Vendas_Interativo.xlsx) |
-| E-commerce com dados Olist | [Documentação do estudo](PowerBi%20Portfolio/E-commerce%20no%20Kaggle/readme1.md) |
-| Consumo de energia | [Análise em Python](Python/AnaliseEnergia/README.md) |
-| Energia no campus | [Aplicação e dados](Python/AnaliseEnergiadoCampus/) |
-| Comunicação dos resultados | [Storytelling](Storytelling/) |
-
-- [Análise de energia no campus](Python/AnaliseEnergiadoCampus/versao-local/)
+- [Energia no campus](Python/AnaliseEnergiadoCampus/) e [gráficos da análise local](Python/AnaliseEnergiadoCampus/versao-local/).
+- [AdventureWorks em Power BI e SQL](Storytelling/readme.md).
+- [Exercícios de logística](Python/Projeto%20Logistica/) e [marketing](Python/Projeto%20Marketing/).

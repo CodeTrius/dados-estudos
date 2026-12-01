@@ -1,8 +1,31 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estudos de dados · CodeTrius</title><link rel="stylesheet" href="estudos.css"><script defer src="painel.js"></script></head>
-<body><header><a href="https://github.com/CodeTrius">CodeTrius</a><span>Estudos de dados</span></header><main>
-<nav aria-label="Estudo"><a href="#energia">Consumo de energia</a><a href="#vendas">Vendas em Excel</a><a href="#ecommerce">E-commerce</a></nav>
-<section class="intro"><p id="fonte"></p><h1 id="titulo">Estudos de dados</h1><p id="pergunta"></p></section>
-<div class="filtros"><label><span id="nomeFiltro"></span><select id="local"></select></label><label id="classe">Classe de consumo<select id="setor"></select></label></div>
-<section id="numeros" aria-live="polite"></section><h2 id="serie"></h2><canvas id="grafico" aria-label="Série mensal. Valores na tabela abaixo."></canvas>
-<h2>Dados por mês</h2><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
-<footer><p id="metodo"></p><a id="material"></a> · <a href="https://github.com/CodeTrius/dados-estudos">Repositório</a></footer><p role="alert" id="erro"></p></main></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Estudos de dados · CodeTrius</title>
+  <link rel="stylesheet" href="estudos.css"><script defer src="painel.js"></script>
+</head>
+<body>
+  <header><a href="https://github.com/CodeTrius">CodeTrius</a><span>Estudos de dados</span></header>
+  <main>
+    <nav aria-label="Escolher estudo"><a href="#energia">Consumo de energia</a><a href="#vendas">Vendas em Excel</a><a href="#ecommerce">E-commerce</a></nav>
+    <section class="intro">
+      <p id="fonte"></p><h1 id="titulo">Estudos de dados</h1>
+      <p id="pergunta"></p><a id="material"></a>
+    </section>
+    <div class="filtros">
+      <label><span id="nomeFiltro"></span><select id="local"></select></label>
+      <label id="classe">Classe de consumo<select id="setor"></select></label>
+    </div>
+    <section id="numeros" aria-label="Indicadores do recorte" aria-live="polite"></section>
+    <section class="figura"><h2 id="serie"></h2>
+      <canvas id="grafico" aria-label="Gráfico mensal. Os valores estão na tabela abaixo."></canvas>
+      <p id="metodo"></p>
+    </section>
+    <h2>Dados por mês</h2>
+    <div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+    <footer><a href="https://github.com/CodeTrius/dados-estudos#readme">Fontes e reprodução dos cálculos</a></footer>
+    <p role="alert" id="erro"></p>
+  </main>
+</body>
+</html>
