@@ -135,7 +135,7 @@ if "Month" in df_filtrado.columns and df_filtrado["Month"].notna().any():
         title="<b>Vendas por Mês</b>",
         template="plotly_white"
     )
-    st.plotly_chart(fig_vendas_mes, use_container_width=True)
+    st.plotly_chart(fig_vendas_mes, width="stretch")
 
 # --- GRÁFICO 2: Vendas por Categoria ---
 vendas_por_categoria = df_filtrado.groupby(coluna_categoria)[coluna_vendas].sum().reset_index()
@@ -146,7 +146,7 @@ fig_vendas_cat = px.bar(
     title="<b>Vendas por Categoria</b>",
     template="plotly_white"
 )
-st.plotly_chart(fig_vendas_cat, use_container_width=True)
+st.plotly_chart(fig_vendas_cat, width="stretch")
 
 # --- GRÁFICO 3: Lucro por Região ---
 if coluna_lucro:
@@ -159,7 +159,7 @@ if coluna_lucro:
         color=coluna_regiao,
         template="plotly_white"
     )
-    st.plotly_chart(fig_lucro_regiao, use_container_width=True)
+    st.plotly_chart(fig_lucro_regiao, width="stretch")
 
 # --- TABELA DETALHADA ---
 st.markdown("### 🧾 Dados Detalhados")
