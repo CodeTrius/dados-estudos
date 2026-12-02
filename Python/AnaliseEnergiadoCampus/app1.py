@@ -134,7 +134,7 @@ print(df_anomalia.tail(5).sort_values(by='Anomalia_Eficiencia_kWh', ascending=Fa
 #print("\n--- Análise das Condições Climáticas nos Dias Extremos ---")
 #print("\nTop 5 Piores Dias (Onde o sistema falhou):")
 #print(piores_dias[['Data_Diaria', 'Anomalia_Eficiencia_kWh',
-                   'GHI_Irradiacao_Wh_m2_dia', 'Temperatura_Media_C', 'Velocidade_Vento_Media_ms']].to_string(index=False))
+#                   'GHI_Irradiacao_Wh_m2_dia', 'Temperatura_Media_C', 'Velocidade_Vento_Media_ms']].to_string(index=False))
 
 #print("\nTop 5 Melhores Dias (Onde o sistema superou o esperado):")
 #print(melhores_dias[['Data_Diaria', 'Anomalia_Eficiencia_kWh','GHI_Irradiacao_Wh_m2_dia', 'Temperatura_Media_C','Velocidade_Vento_Media_ms']].sort_values(by='Anomalia_Eficiencia_kWh', ascending=False).to_string(index=False))
