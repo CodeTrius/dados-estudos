@@ -26,15 +26,13 @@ if arquivo is None:
 def carregar_dados(arquivo_csv):
     data = pd.read_csv(arquivo_csv)
 
-    # Tenta converter datas automaticamente
     if "Order Date" in data.columns:
-        try:
-            data["Order Date"] = pd.to_datetime(data["Order Date"], format='%d/%m/%Y')
-        except Exception:
-            data["Order Date"] = pd.to_datetime(data["Order Date"], errors='coerce')
-        data["Month"] = data["Order Date"].dt.to_period("M").astype(str)
-    else:
-        data["Month"] = None
+        raw = data["Order Date"].astype("string").str.strip()
+        dates = pd.to_datetime(raw, format="%d/%m/%Y", errors="coerce")
+        iso = raw.str.fullmatch(r"\d{4}-\d{2}-\d{2}", na=False)
+        dates.loc[iso] = pd.to_datetime(raw.loc[iso], format="%Y-%m-%d", errors="coerce")
+        data["Order Date"] = dates
+        data["Month"] = dates.dt.strftime("%Y-%m")
 
     return data
 
@@ -64,6 +62,30 @@ coluna_regiao = detectar_coluna(df, colunas_regiao)
 # --- VERIFICA SE AS COLUNAS EXISTEM ---
 if not all([coluna_vendas, coluna_categoria, coluna_regiao]):
     st.error("❌ O arquivo CSV precisa conter pelo menos colunas de vendas, categoria e região.")
+    st.stop()
+
+def linhas_csv(mask):
+    return ", ".join(str(index + 2) for index in mask[mask].index)
+
+
+if "Order Date" in df:
+    sem_data = df["Order Date"].isna()
+    if sem_data.any():
+        st.warning(f"Data ausente ou inválida nas linhas {linhas_csv(sem_data)}. "
+                   "Essas vendas entram nos totais, mas ficam fora do gráfico mensal.")
+
+erros_de_valor = False
+for coluna in (coluna_vendas, coluna_lucro):
+    if coluna is None:
+        continue
+    valores = pd.to_numeric(df[coluna], errors="coerce")
+    invalidos = valores.isna() | valores.isin([float("inf"), float("-inf")])
+    if invalidos.any():
+        st.error(f"Corrija os valores da coluna {coluna} nas linhas {linhas_csv(invalidos)}.")
+        erros_de_valor = True
+    df[coluna] = valores
+
+if erros_de_valor:
     st.stop()
 
 if coluna_lucro is None:
